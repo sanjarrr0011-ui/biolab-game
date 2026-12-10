@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_hflkp"]
+[ext_resource type="PackedScene" path="res://models/room.glb" id="2_f680m"]
+[ext_resource type="FontVariation" path="res://fonts/main.tres" id="3_q4uld"]
+
+[sub_resource type="Environment" id="Environment_gipex"]
+background_mode = 1
+background_color = Color(0.019607844, 0.03137255, 0.02745098, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6627451, 0.7882353, 0.7294118, 1)
+ambient_light_energy = 0.3
+tonemap_mode = 3
+tonemap_white = 6.0
+ssr_enabled = true
+ssr_max_steps = 40
+ssr_fade_in = 0.1
+ssao_enabled = true
+ssao_radius = 0.7
+ssao_intensity = 2.2
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.02
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.047058824, 0.08235294, 0.07058824, 1)
+fog_density = 0.02
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.022
+volumetric_fog_albedo = Color(0.76862746, 0.8627451, 0.8117647, 1)
+volumetric_fog_length = 18.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_064jp"]
+size = Vector2(1.12, 0.63)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4kvtl"]
+albedo_color = Color(0.08235294, 0.09803922, 0.101960786, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_f1r8i"]
+size = Vector3(1.22, 0.73, 0.06)
+
+[node name="Lab" type="Node3D" unique_id=823912352]
+script = ExtResource("1_hflkp")
+
+[node name="Room" type="Node3D" parent="." unique_id=139190235 instance=ExtResource("2_f680m")]
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=524374718]
+environment = SubResource("Environment_gipex")
+
+[node name="Lights" type="Node3D" parent="." unique_id=1918440949]
+
+[node name="CeilingLamp0" type="SpotLight3D" parent="Lights" unique_id=1650172590]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.95, 0.5)
+light_color = Color(1, 0.9647059, 0.9098039, 1)
+light_energy = 3.0
+light_size = 0.25
+light_specular = 0.3
+shadow_enabled = true
+shadow_bias = 0.04
+spot_range = 9.0
+spot_attenuation = 0.8
+spot_angle = 78.0
+spot_angle_attenuation = 0.5
+
+[node name="CeilingLamp1" type="SpotLight3D" parent="Lights" unique_id=183545989]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -4, 2.95, -1.6)
+light_color = Color(1, 0.9647059, 0.9098039, 1)
+light_energy = 3.0
+light_size = 0.25
+light_specular = 0.3
+shadow_bias = 0.04
+spot_range = 9.0
+spot_attenuation = 0.8
+spot_angle = 78.0
+spot_angle_attenuation = 0.5
+
+[node name="CeilingLamp2" type="SpotLight3D" parent="Lights" unique_id=223341062]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 4, 2.95, -1.6)
+light_color = Color(1, 0.9647059, 0.9098039, 1)
+light_energy = 3.0
+light_size = 0.25
+light_specular = 0.3
+shadow_bias = 0.04
+spot_range = 9.0
+spot_attenuation = 0.8
+spot_angle = 78.0
+spot_angle_attenuation = 0.5
+
+[node name="Storage" type="OmniLight3D" parent="Lights" unique_id=562533370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -9.1)
+light_color = Color(1, 0.41568628, 0.28235295, 1)
+light_specular = 0.15
+omni_range = 8.0
+
+[node name="Alarm" type="OmniLight3D" parent="Lights" unique_id=145171457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -4.1)
+light_color = Color(1, 0.16470589, 0.101960786, 1)
+light_specular = 0.15
+omni_range = 9.0
+
+[node name="Reactor0" type="OmniLight3D" parent="Lights" unique_id=773010537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 2, 3.2)
+light_color = Color(0.5411765, 1, 0.7529412, 1)
+light_specular = 0.15
+omni_range = 4.0
+
+[node name="Reactor1" type="OmniLight3D" parent="Lights" unique_id=1959660774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 3.2)
+light_color = Color(0.5411765, 1, 0.7529412, 1)
+light_specular = 0.15
+omni_range = 4.0
+
+[node name="Reactor2" type="OmniLight3D" parent="Lights" unique_id=1392814956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 2, 3.2)
+light_color = Color(0.5411765, 1, 0.7529412, 1)
+light_specular = 0.15
+omni_range = 4.0
+
+[node name="CameraMonitor" type="MeshInstance3D" parent="." unique_id=1805760866]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.93, 2.22, 0.4)
+mesh = SubResource("QuadMesh_064jp")
+
+[node name="Frame" type="MeshInstance3D" parent="CameraMonitor" unique_id=325581258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.035)
+material_override = SubResource("StandardMaterial3D_4kvtl")
+mesh = SubResource("BoxMesh_f1r8i")
+
+[node name="Label" type="Label3D" parent="CameraMonitor" unique_id=1305720260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.27, 0.01)
+pixel_size = 0.0014
+modulate = Color(0.65882355, 1, 0.79607844, 1)
+text = "КАМЕРА · ХРАНИЛИЩЕ"
+font = ExtResource("3_q4uld")
+font_size = 40
+outline_size = 0
